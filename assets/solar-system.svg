@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-label="Dhruv Data Universe Solar System Telemetry HUD">
+  <defs>
+    <!-- Cyber-Tactical HUD Grid Pattern -->
+    <pattern id="hudGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#0f2942" stroke-width="0.6" stroke-opacity="0.45" />
+    </pattern>
+
+    <!-- Subtle OLED Scanline Overlay -->
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#38bdf8" stroke-width="0.5" stroke-opacity="0.045" />
+    </pattern>
+
+    <!-- Radial Glows & Planet Gradients -->
+    <radialGradient id="coreAtmosphere" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+      <stop offset="45%" stop-color="#0284c7" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="sunCoreGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="35%" stop-color="#38bdf8" />
+      <stop offset="85%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#0c4a6e" />
+    </radialGradient>
+
+    <linearGradient id="radarSweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42" />
+      <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="sqlGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#bae6fd" />
+      <stop offset="55%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#075985" />
+    </radialGradient>
+
+    <radialGradient id="pythonGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="55%" stop-color="#facc15" />
+      <stop offset="100%" stop-color="#a16207" />
+    </radialGradient>
+
+    <radialGradient id="powerbiGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </radialGradient>
+
+    <radialGradient id="mlGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f3e8ff" />
+      <stop offset="55%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#581c87" />
+    </radialGradient>
+
+    <radialGradient id="etlGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#a7f3d0" />
+      <stop offset="55%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#065f46" />
+    </radialGradient>
+
+    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Pure #000000 OLED Canvas -->
+  <rect width="900" height="380" fill="#000000" />
+  <rect width="900" height="380" fill="url(#hudGrid)" />
+
+  <!-- Subtle Background Starfield / Telemetry Nodes -->
+  <g fill="#38bdf8" opacity="0.45">
+    <circle cx="88" cy="76" r="1" />
+    <circle cx="156" cy="112" r="1.2" opacity="0.6" />
+    <circle cx="218" cy="64" r="0.9" />
+    <circle cx="72" cy="242" r="1.1" />
+    <circle cx="195" cy="286" r="1" opacity="0.55" />
+    <circle cx="264" cy="316" r="1.2" />
+    <circle cx="672" cy="74" r="1" />
+    <circle cx="748" cy="108" r="1.3" opacity="0.65" />
+    <circle cx="826" cy="84" r="0.9" />
+    <circle cx="654" cy="296" r="1.1" />
+    <circle cx="786" cy="258" r="1.2" opacity="0.55" />
+    <circle cx="842" cy="306" r="1" />
+  </g>
+
+  <!-- Center Crosshairs & HUD Axis Guides -->
+  <g stroke="#0ea5e9" stroke-opacity="0.18" stroke-width="0.8">
+    <line x1="255" y1="188" x2="645" y2="188" stroke-dasharray="4 6" />
+    <line x1="450" y1="22" x2="450" y2="358" stroke-dasharray="4 6" />
+    <circle cx="450" cy="188" r="172" fill="none" stroke-opacity="0.1" stroke-dasharray="2 8" />
+  </g>
+
+  <!-- Outer Cyber-Tactical Frame & Corner Brackets -->
+  <rect x="10" y="10" width="880" height="360" fill="none" stroke="#0f2942" stroke-width="1" rx="4" />
+  <g fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="square">
+    <!-- Top-Left -->
+    <path d="M 10 34 L 10 10 L 34 10" />
+    <!-- Top-Right -->
+    <path d="M 866 10 L 890 10 L 890 34" />
+    <!-- Bottom-Left -->
+    <path d="M 10 346 L 10 370 L 34 370" />
+    <!-- Bottom-Right -->
+    <path d="M 866 370 L 890 370 L 890 346" />
+  </g>
+
+  <!-- HUD Telemetry Readouts -->
+  <g font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" letter-spacing="1.1">
+    <!-- Top-Left Telemetry -->
+    <circle cx="28" cy="28" r="3" fill="#38bdf8">
+      <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="38" y="31.5" fill="#7dd3fc" font-weight="600">SYS.ORBIT // DHRUV_DATA_UNIVERSE</text>
+    <line x1="25" y1="40" x2="255" y2="40" stroke="#0ea5e9" stroke-opacity="0.3" stroke-width="0.8" />
+
+    <!-- Top-Right Telemetry -->
+    <circle cx="872" cy="28" r="3" fill="#10b981">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <text x="862" y="31.5" text-anchor="end" fill="#34d399" font-weight="600">ETL_PIPELINES: ONLINE</text>
+    <line x1="690" y1="40" x2="875" y2="40" stroke="#10b981" stroke-opacity="0.3" stroke-width="0.8" />
+
+    <!-- Bottom-Left Telemetry -->
+    <line x1="25" y1="342" x2="235" y2="342" stroke="#0ea5e9" stroke-opacity="0.3" stroke-width="0.8" />
+    <text x="25" y="357" fill="#94a3b8" font-weight="600">CORE: <tspan fill="#38bdf8">ANALYTICS_ENGINE</tspan></text>
+
+    <!-- Bottom-Right Telemetry -->
+    <line x1="680" y1="342" x2="875" y2="342" stroke="#0ea5e9" stroke-opacity="0.3" stroke-width="0.8" />
+    <text x="875" y="357" text-anchor="end" fill="#64748b">ORBITS: <tspan fill="#38bdf8">05 ACTIVE</tspan> // SYNC</text>
+  </g>
+
+  <!-- Left HUD Sector Panel (Orbital Telemetry Legend) -->
+  <g transform="translate(26, 134)" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="9.5">
+    <rect x="0" y="0" width="186" height="112" rx="4" fill="#030712" fill-opacity="0.82" stroke="#1e293b" stroke-width="1" />
+    <line x1="0" y1="22" x2="186" y2="22" stroke="#1e293b" stroke-width="1" />
+    <text x="10" y="14.5" fill="#38bdf8" font-weight="600" letter-spacing="0.8">ORBITAL TELEMETRY</text>
+
+    <circle cx="14" cy="38" r="3" fill="#38bdf8" />
+    <text x="24" y="41" fill="#cbd5e1">R-01  SQL</text>
+    <text x="176" y="41" text-anchor="end" fill="#64748b">14s</text>
+
+    <circle cx="14" cy="55" r="3" fill="#facc15" />
+    <text x="24" y="58" fill="#cbd5e1">R-02  PYTHON</text>
+    <text x="176" y="58" text-anchor="end" fill="#64748b">20s</text>
+
+    <circle cx="14" cy="72" r="3" fill="#f59e0b" />
+    <text x="24" y="75" fill="#cbd5e1">R-03  POWER BI</text>
+    <text x="176" y="75" text-anchor="end" fill="#64748b">28s</text>
+
+    <circle cx="14" cy="89" r="3" fill="#a855f7" />
+    <text x="24" y="92" fill="#cbd5e1">R-04  ML / EDA</text>
+    <text x="176" y="92" text-anchor="end" fill="#64748b">36s</text>
+
+    <circle cx="14" cy="106" r="3" fill="#10b981" />
+    <text x="24" y="109" fill="#cbd5e1">R-05  ETL</text>
+    <text x="176" y="109" text-anchor="end" fill="#64748b">46s</text>
+  </g>
+
+  <!-- Right HUD Sector Panel (Pipeline Flow Status) -->
+  <g transform="translate(688, 134)" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="9.5">
+    <rect x="0" y="0" width="186" height="112" rx="4" fill="#030712" fill-opacity="0.82" stroke="#1e293b" stroke-width="1" />
+    <line x1="0" y1="22" x2="186" y2="22" stroke="#1e293b" stroke-width="1" />
+    <text x="10" y="14.5" fill="#38bdf8" font-weight="600" letter-spacing="0.8">STACK MATRIX</text>
+
+    <text x="10" y="40" fill="#94a3b8">INGEST</text>
+    <rect x="64" y="33" width="110" height="7" rx="2" fill="#0f172a" />
+    <rect x="64" y="33" width="96" height="7" rx="2" fill="#10b981" opacity="0.85" />
+
+    <text x="10" y="59" fill="#94a3b8">SCHEMA</text>
+    <rect x="64" y="52" width="110" height="7" rx="2" fill="#0f172a" />
+    <rect x="64" y="52" width="102" height="7" rx="2" fill="#38bdf8" opacity="0.85" />
+
+    <text x="10" y="78" fill="#94a3b8">MODEL</text>
+    <rect x="64" y="71" width="110" height="7" rx="2" fill="#0f172a" />
+    <rect x="64" y="71" width="88" height="7" rx="2" fill="#a855f7" opacity="0.85" />
+
+    <text x="10" y="97" fill="#94a3b8">BI/DAX</text>
+    <rect x="64" y="90" width="110" height="7" rx="2" fill="#0f172a" />
+    <rect x="64" y="90" width="100" height="7" rx="2" fill="#f59e0b" opacity="0.85" />
+  </g>
+
+  <!-- Orbital Telemetry Rings -->
+  <g fill="none">
+    <circle cx="450" cy="188" r="54" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="3 4" />
+    <circle cx="450" cy="188" r="77" stroke="#facc15" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="5 5" />
+    <circle cx="450" cy="188" r="102" stroke="#f59e0b" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="3 5" />
+    <circle cx="450" cy="188" r="127" stroke="#a855f7" stroke-opacity="0.24" stroke-width="0.9" stroke-dasharray="6 4" />
+    <circle cx="450" cy="188" r="151" stroke="#10b981" stroke-opacity="0.26" stroke-width="0.9" stroke-dasharray="4 6" />
+  </g>
+
+  <!-- Central Pulsing DATA Core & Radar Sweep -->
+  <g>
+    <!-- Soft Atmospheric Corona -->
+    <circle cx="450" cy="188" r="46" fill="url(#coreAtmosphere)">
+      <animate attributeName="r" values="42;50;42" dur="3.4s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Subtle Rotating Radar Sweep -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 450 188" to="360 450 188" dur="7s" repeatCount="indefinite" />
+      <path d="M 450 188 L 450 144 A 44 44 0 0 1 488.1 166 Z" fill="url(#radarSweepGrad)" />
+      <line x1="450" y1="188" x2="450" y2="144" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.65" />
+    </g>
+
+    <!-- Pulsing Telemetry Ring -->
+    <circle cx="450" cy="188" r="24" fill="none" stroke="#38bdf8" stroke-width="1.2">
+      <animate attributeName="r" values="24;38;24" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.75;0.05;0.75" dur="3s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Sun Core Body -->
+    <circle cx="450" cy="188" r="22" fill="url(#sunCoreGrad)" stroke="#7dd3fc" stroke-width="1.2" filter="url(#neonGlow)">
+      <animate attributeName="r" values="21.5;23;21.5" dur="3s" repeatCount="indefinite" />
+    </circle>
+    <text x="450" y="191.5" text-anchor="middle" fill="#f8fafc" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">DATA</text>
+  </g>
+
+  <!-- Planet 1: SQL (Orbit r=54) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="-35 450 188" to="325 450 188" dur="14s" repeatCount="indefinite" />
+    <g transform="translate(504, 188)">
+      <circle cx="0" cy="0" r="6.5" fill="url(#sqlGrad)" stroke="#7dd3fc" stroke-width="0.8" filter="url(#softGlow)" />
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="35 0 0" to="-325 0 0" dur="14s" repeatCount="indefinite" />
+        <rect x="-17" y="10" width="34" height="14" rx="7" fill="#020617" fill-opacity="0.92" stroke="#38bdf8" stroke-width="0.9" />
+        <text x="0" y="19.8" text-anchor="middle" fill="#e0f2fe" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="8.5" font-weight="600">SQL</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Planet 2: Python (Orbit r=77) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="135 450 188" to="495 450 188" dur="20s" repeatCount="indefinite" />
+    <g transform="translate(527, 188)">
+      <circle cx="0" cy="0" r="8.5" fill="url(#pythonGrad)" stroke="#fef08a" stroke-width="0.8" filter="url(#softGlow)" />
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="-135 0 0" to="-495 0 0" dur="20s" repeatCount="indefinite" />
+        <rect x="-25" y="12" width="50" height="14" rx="7" fill="#020617" fill-opacity="0.92" stroke="#facc15" stroke-width="0.9" />
+        <text x="0" y="21.8" text-anchor="middle" fill="#fef9c3" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="8.5" font-weight="600">Python</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Planet 3: Power BI with Planetary Ring (Orbit r=102) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="25 450 188" to="385 450 188" dur="28s" repeatCount="indefinite" />
+    <g transform="translate(552, 188)">
+      <!-- Counter-rotated wrapper keeps planetary ring tilt & pill upright -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="-25 0 0" to="-385 0 0" dur="28s" repeatCount="indefinite" />
+        <ellipse cx="0" cy="0" rx="18" ry="4.5" transform="rotate(-18)" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-opacity="0.45" />
+        <circle cx="0" cy="0" r="9.5" fill="url(#powerbiGrad)" stroke="#fde68a" stroke-width="0.8" filter="url(#softGlow)" />
+        <path d="M -17.12 5.56 A 18 4.5 -18 0 0 17.12 -5.56" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-opacity="0.9" />
+        <rect x="-28" y="13" width="56" height="14" rx="7" fill="#020617" fill-opacity="0.92" stroke="#f59e0b" stroke-width="0.9" />
+        <text x="0" y="22.8" text-anchor="middle" fill="#fef3c7" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="8.5" font-weight="600">Power BI</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Planet 4: ML / EDA with Orbiting Moon (Orbit r=127) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="220 450 188" to="580 450 188" dur="36s" repeatCount="indefinite" />
+    <g transform="translate(577, 188)">
+      <!-- Moon Orbit & Orbiting Moon -->
+      <circle cx="0" cy="0" r="14.5" fill="none" stroke="#c084fc" stroke-opacity="0.35" stroke-width="0.7" stroke-dasharray="2 2" />
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="4.5s" repeatCount="indefinite" />
+        <circle cx="14.5" cy="0" r="2.7" fill="#e9d5ff" stroke="#a855f7" stroke-width="0.6" />
+      </g>
+
+      <circle cx="0" cy="0" r="8.5" fill="url(#mlGrad)" stroke="#d8b4fe" stroke-width="0.8" filter="url(#softGlow)" />
+
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="-220 0 0" to="-580 0 0" dur="36s" repeatCount="indefinite" />
+        <rect x="-29" y="16" width="58" height="14" rx="7" fill="#020617" fill-opacity="0.92" stroke="#a855f7" stroke-width="0.9" />
+        <text x="0" y="25.8" text-anchor="middle" fill="#f3e8ff" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="8.5" font-weight="600">ML / EDA</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Planet 5: ETL (Orbit r=151) -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="310 450 188" to="670 450 188" dur="46s" repeatCount="indefinite" />
+    <g transform="translate(601, 188)">
+      <circle cx="0" cy="0" r="8" fill="url(#etlGrad)" stroke="#6ee7b7" stroke-width="0.8" filter="url(#softGlow)" />
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="-310 0 0" to="-670 0 0" dur="46s" repeatCount="indefinite" />
+        <rect x="-17" y="12" width="34" height="14" rx="7" fill="#020617" fill-opacity="0.92" stroke="#10b981" stroke-width="0.9" />
+        <text x="0" y="21.8" text-anchor="middle" fill="#d1fae5" font-family="'Fira Code', 'JetBrains Mono', Consolas, monospace" font-size="8.5" font-weight="600">ETL</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Subtle Scanline Overlay -->
+  <rect width="900" height="380" fill="url(#scanlines)" pointer-events="none" />
+</svg>
